@@ -41,7 +41,7 @@ function staticImagesPlugin(): Plugin {
               '.pdf': 'application/pdf',
             };
             res.setHeader('Content-Type', mimeTypes[ext] || 'application/octet-stream');
-            res.setHeader('Cache-Control', 'public, max-age=3600');
+            res.setHeader('Cache-Control', 'no-cache');
             fs.createReadStream(filePath).pipe(res);
             return;
           }
@@ -67,6 +67,18 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+    },
+  },
+  build: {
+    chunkSizeWarningLimit: 950,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'motion-vendor': ['framer-motion', 'gsap', 'lenis'],
+          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
+        },
+      },
     },
   },
   server: {

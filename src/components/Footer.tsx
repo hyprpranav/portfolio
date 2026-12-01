@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Instagram, Mail, Cpu } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Instagram, Mail, Leaf } from 'lucide-react';
 import { profileData } from '../data/profile';
 
 export const Footer: React.FC = () => {
@@ -10,53 +10,45 @@ export const Footer: React.FC = () => {
   const navLinks = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
+    { name: 'Expertise', href: '#skills' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Achievements', href: '#achievements' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Certificates', href: '#certificates' },
+    { name: 'Achievements', href: '#achievements' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <footer className="bg-charcoal-950 text-white border-t border-charcoal-900 pt-16 pb-12">
+    <footer className="relative z-10 bg-[#030805]/95 text-[#c5dccb] border-t border-[#c4f83e]/15 pt-14 pb-10 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-charcoal-900">
-          
-          {/* Brand & Identity */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          {/* Brand */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-lg bg-charcoal-800 border border-charcoal-700 flex items-center justify-center font-mono font-bold text-xs text-white">
-                HP
-              </div>
-              <span className="font-mono font-bold text-base tracking-tight text-white">
-                HARISH PRANAV S
-              </span>
+            <div className="flex items-baseline space-x-0.5">
+              <span className="font-script text-4xl font-bold text-white">HP</span>
+              <span className="w-2 h-2 rounded-full bg-[#c4f83e]" />
             </div>
 
-            <p className="text-xs text-charcoal-400 max-w-sm leading-relaxed">
-              Electronics and Communication Engineering Student specializing in Embedded Systems, IoT architecture, and multidisciplinary project development.
+            <p className="text-xs sm:text-sm text-[#9fc1a9] max-w-sm leading-relaxed">
+              HARISH PRANAV S. — ECE Engineer, Embedded Systems &amp; IoT Builder, Technical Innovator.
             </p>
 
-            <div className="flex items-center space-x-2 pt-2 text-[11px] font-mono text-charcoal-500">
-              <Cpu className="w-3.5 h-3.5 text-engineering-500" />
-              <span>M. Kumarasamy College of Engineering, Karur</span>
+            <div className="flex items-center space-x-2 text-xs font-mono text-[#749e82]">
+              <Leaf className="w-3.5 h-3.5 text-[#c4f83e]" />
+              <span>{profileData.institution}</span>
             </div>
           </div>
 
-          {/* Quick Section Links */}
+          {/* Navigation */}
           <div className="md:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-wider text-charcoal-400 font-bold block mb-4">
-              Sections
+            <span className="text-xs font-mono uppercase tracking-wider text-[#9fc1a9] font-bold block mb-4">
+              Explore Canopy
             </span>
-            <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+            <div className="grid grid-cols-2 gap-2.5 text-xs font-mono">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-charcoal-400 hover:text-white transition-colors"
+                  className="text-[#9fc1a9] hover:text-[#c4f83e] transition-colors"
                 >
                   {link.name}
                 </a>
@@ -64,10 +56,10 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Connect & Social Links */}
+          {/* Socials */}
           <div className="md:col-span-3 space-y-4">
-            <span className="text-xs font-mono uppercase tracking-wider text-charcoal-400 font-bold block">
-              Profiles & Direct Contact
+            <span className="text-xs font-mono uppercase tracking-wider text-[#9fc1a9] font-bold block">
+              Direct Channels
             </span>
 
             <div className="flex flex-wrap gap-2">
@@ -75,73 +67,59 @@ export const Footer: React.FC = () => {
                 href={profileData.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-400 hover:text-white transition-colors border border-charcoal-800"
-                aria-label="GitHub Profile"
+                className="p-2.5 rounded-xl bg-[#0a1d11] hover:bg-[#153b23] text-white/80 hover:text-[#c4f83e] transition-colors border border-white/10"
+                aria-label="GitHub"
               >
                 <Github className="w-4 h-4" />
               </a>
-
               <a
                 href={profileData.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-400 hover:text-white transition-colors border border-charcoal-800"
-                aria-label="LinkedIn Profile"
+                className="p-2.5 rounded-xl bg-[#0a1d11] hover:bg-[#153b23] text-white/80 hover:text-[#c4f83e] transition-colors border border-white/10"
+                aria-label="LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
-
               <a
                 href={profileData.contact.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-400 hover:text-white transition-colors border border-charcoal-800"
-                aria-label="Instagram Profile"
+                className="p-2.5 rounded-xl bg-[#0a1d11] hover:bg-[#153b23] text-white/80 hover:text-[#c4f83e] transition-colors border border-white/10"
+                aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
               </a>
-
               <a
                 href={`mailto:${profileData.contact.email}`}
-                className="p-2 rounded-lg bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-400 hover:text-white transition-colors border border-charcoal-800"
-                aria-label="Direct Email"
+                className="p-2.5 rounded-xl bg-[#0a1d11] hover:bg-[#153b23] text-white/80 hover:text-[#c4f83e] transition-colors border border-white/10"
+                aria-label="Email"
               >
                 <Mail className="w-4 h-4" />
               </a>
             </div>
 
-            <p className="text-[11px] font-mono text-charcoal-500">
-              harishpranavs259@gmail.com
+            <p className="text-[11px] font-mono text-[#749e82]">
+              {profileData.contact.email}
             </p>
           </div>
-
         </div>
 
-        {/* Bottom Credits & Scroll to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-charcoal-500">
-          <div className="flex items-center space-x-2">
-            <span>&copy; {new Date().getFullYear()} Harish Pranav S.</span>
-            <span>•</span>
-            <span className="text-charcoal-400">All rights reserved.</span>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#749e82]">
+          <div>
+            &copy; {new Date().getFullYear()} Harish Pranav S. All rights reserved.
           </div>
 
-          <div className="flex items-center space-x-4">
-            <span className="text-charcoal-400 hidden sm:inline">
-              Built with React, TypeScript & Vite
-            </span>
-
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-300 hover:text-white transition-colors border border-charcoal-800"
-              aria-label="Back to top"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5 text-engineering-400" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#0a1d11] hover:bg-[#153b23] text-white hover:text-[#c4f83e] transition-colors border border-white/10"
+            aria-label="Back to top"
+          >
+            <span>Return to Canopy Top</span>
+            <ArrowUp className="w-3.5 h-3.5 text-[#c4f83e]" />
+          </button>
         </div>
-
       </div>
     </footer>
   );

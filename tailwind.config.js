@@ -7,18 +7,32 @@ export default {
   theme: {
     extend: {
       colors: {
+        forest: {
+          950: '#040b06',
+          900: '#07140c',
+          850: '#0a1d11',
+          800: '#0e2818',
+          700: '#153b23',
+          600: '#1d5230',
+        },
+        limeleaf: {
+          300: '#d9f99d',
+          400: '#c4f83e',
+          500: '#a3e635',
+          600: '#84cc16',
+        },
         charcoal: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#090d16',
+          50: '#f4f9f5',
+          100: '#e2efe5',
+          200: '#c5dccb',
+          300: '#9fc1a9',
+          400: '#749e82',
+          500: '#4e785d',
+          600: '#355843',
+          700: '#213c2c',
+          800: '#12261a',
+          900: '#08140d',
+          950: '#040b06',
         },
         engineering: {
           50: '#ecfdf5',
@@ -34,12 +48,14 @@ export default {
         },
       },
       fontFamily: {
+        display: ['Outfit', 'Inter', 'sans-serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        script: ['Caveat', 'cursive'],
         mono: ['JetBrains Mono', 'Fira Code', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
-      backgroundImage: {
-        'tech-grid': 'radial-gradient(circle, rgba(16, 185, 129, 0.08) 1px, transparent 1px)',
-        'fine-grid': 'linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px)',
+      boxShadow: {
+        'lime-glow': '0 0 28px -4px rgba(196, 248, 62, 0.45)',
+        'forest-card': '0 20px 50px -15px rgba(0, 0, 0, 0.75)',
       },
     },
   },

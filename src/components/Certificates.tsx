@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Award, Calendar, X, Eye } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { certificatesData, certificateCategories, Certificate, CertificateCategory } from '../data/certificates';
 import { SafeImage } from './SafeImage';
 
@@ -13,21 +14,20 @@ export const Certificates: React.FC = () => {
   });
 
   return (
-    <section id="certificates" className="py-20 bg-white border-b border-charcoal-200/80">
+    <section id="certificates" className="relative py-24 bg-[#090d14] border-b border-slate-800/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-charcoal-200 pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-slate-800/80 pb-6">
           <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-engineering-700 font-bold block mb-1">
-              07 // CREDENTIALS & RECOGNITION
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 font-semibold block mb-2">
+              07 // Credentials &amp; Recognition
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-charcoal-900 tracking-tight">
-              Certifications & Training
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Certifications &amp; Training
             </h2>
           </div>
-          <p className="mt-2 md:mt-0 font-mono text-xs text-charcoal-500 max-w-sm">
-            Structured records of completed hackathons, technical bootcamps, and collegiate workshops.
+          <p className="mt-3 md:mt-0 font-mono text-xs text-slate-400 max-w-sm">
+            Verified records of hackathons, technical bootcamps, and collegiate workshops.
           </p>
         </div>
 
@@ -36,10 +36,10 @@ export const Certificates: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveCategory('All')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all border ${
+            className={`px-4 py-2 rounded-xl text-xs font-mono transition-all border ${
               activeCategory === 'All'
-                ? 'bg-charcoal-900 text-white border-charcoal-900 font-semibold shadow-xs'
-                : 'bg-white text-charcoal-600 border-charcoal-200 hover:border-charcoal-300'
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold shadow-glow-sm'
+                : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
             }`}
           >
             All Certifications ({certificatesData.length})
@@ -48,16 +48,17 @@ export const Certificates: React.FC = () => {
           {certificateCategories.map((cat) => {
             const count = certificatesData.filter((c) => c.category === cat).length;
             if (count === 0) return null;
+            const isActive = activeCategory === cat;
 
             return (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all border ${
-                  activeCategory === cat
-                    ? 'bg-charcoal-900 text-white border-charcoal-900 font-semibold shadow-xs'
-                    : 'bg-white text-charcoal-600 border-charcoal-200 hover:border-charcoal-300'
+                className={`px-4 py-2 rounded-xl text-xs font-mono transition-all border ${
+                  isActive
+                    ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold shadow-glow-sm'
+                    : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
                 }`}
               >
                 {cat} ({count})
@@ -72,24 +73,33 @@ export const Certificates: React.FC = () => {
             <div
               key={cert.id}
               onClick={() => setSelectedCert(cert)}
-              className="group cursor-pointer rounded-2xl border border-charcoal-200 hover:border-engineering-500/70 hover:shadow-md transition-all duration-200 bg-white overflow-hidden flex flex-col justify-between"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedCert(cert);
+                }
+              }}
+              className="group cursor-pointer rounded-2xl glass-panel glass-panel-hover overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all duration-200"
             >
               {/* Image Preview Banner */}
-              <div className="relative aspect-4/3 w-full bg-charcoal-50 border-b border-charcoal-100 overflow-hidden">
+              <div className="relative aspect-[4/3] w-full bg-[#07090e] border-b border-slate-800/80 overflow-hidden">
                 <SafeImage
                   src={cert.imagePath}
                   alt={cert.title}
-                  aspectRatioClass="aspect-4/3"
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
+                  aspectRatioClass="aspect-[4/3]"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   fallback={
-                    <div className="w-full h-full p-6 flex flex-col items-center justify-center text-center select-none">
-                      <div className="w-12 h-12 rounded-xl bg-engineering-50 border border-engineering-200 flex items-center justify-center mb-2">
-                        <Award className="w-6 h-6 text-engineering-600" />
+                    <div className="w-full h-full p-6 flex flex-col items-center justify-center text-center select-none relative">
+                      <div className="absolute inset-0 bg-tech-grid-pattern opacity-40" />
+                      <div className="relative z-10 w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-3 group-hover:border-emerald-400/60 transition-colors">
+                        <Award className="w-7 h-7 text-emerald-400" />
                       </div>
-                      <span className="text-[10px] font-mono text-charcoal-400 uppercase tracking-wider">
-                        CERTIFICATE // {cert.category.toUpperCase()}
+                      <span className="relative z-10 text-[10px] font-mono text-emerald-400/90 uppercase tracking-widest">
+                        CREDENTIAL // {cert.category}
                       </span>
-                      <p className="text-xs font-mono text-charcoal-600 font-semibold mt-1 max-w-[200px] truncate">
+                      <p className="relative z-10 text-xs font-mono text-slate-300 font-semibold mt-1.5 max-w-[220px] truncate">
                         {cert.issuer}
                       </p>
                     </div>
@@ -97,15 +107,15 @@ export const Certificates: React.FC = () => {
                 />
 
                 <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold bg-white/95 text-charcoal-800 shadow-xs border border-charcoal-200">
+                  <span className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold bg-[#07090e]/85 text-emerald-300 backdrop-blur-md border border-emerald-500/30">
                     {cert.category}
                   </span>
                 </div>
 
                 <div className="absolute bottom-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="px-2 py-1 rounded bg-charcoal-900/90 text-white text-[11px] font-mono flex items-center space-x-1 backdrop-blur-xs">
-                    <Eye className="w-3 h-3" />
-                    <span>Enlarge</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-mono font-bold flex items-center space-x-1 shadow-md">
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>Preview</span>
                   </span>
                 </div>
               </div>
@@ -113,94 +123,106 @@ export const Certificates: React.FC = () => {
               {/* Certificate Details */}
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-charcoal-400 mb-1">
-                    <span>{cert.issuer}</span>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+                    <span className="truncate pr-2">{cert.issuer}</span>
                     {cert.year && (
-                      <span className="flex items-center space-x-1">
+                      <span className="flex items-center space-x-1 flex-shrink-0 text-cyan-300">
                         <Calendar className="w-3 h-3" />
                         <span>{cert.year}</span>
                       </span>
                     )}
                   </div>
-                  <h3 className="text-base font-bold font-mono text-charcoal-900 group-hover:text-engineering-700 transition-colors leading-snug">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors leading-snug">
                     {cert.title}
                   </h3>
                   {cert.description && (
-                    <p className="text-xs text-charcoal-600 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
                       {cert.description}
                     </p>
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-charcoal-100 text-[11px] font-mono text-engineering-700 font-semibold flex items-center justify-between">
-                  <span>PREVIEW CREDENTIAL</span>
+                <div className="pt-3 border-t border-slate-800/80 text-[11px] font-mono text-emerald-400 font-semibold flex items-center justify-between">
+                  <span>INSPECT CREDENTIAL</span>
                   <Award className="w-3.5 h-3.5" />
                 </div>
               </div>
             </div>
           ))}
         </div>
-
       </div>
 
       {/* Fullsize Certificate Modal */}
-      {selectedCert && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="fixed inset-0 bg-charcoal-950/60 backdrop-blur-sm"
-            onClick={() => setSelectedCert(null)}
-          />
-          <div className="relative bg-white rounded-2xl max-w-3xl w-full p-6 z-10 border border-charcoal-200 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-charcoal-100 pb-3">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-engineering-700 font-semibold">
-                  {selectedCert.category}
-                </span>
-                <h3 className="font-mono font-bold text-charcoal-900 text-lg">
-                  {selectedCert.title}
-                </h3>
-                <p className="text-xs text-charcoal-500 font-mono">
-                  {selectedCert.issuer} {selectedCert.year ? `• ${selectedCert.year}` : ''}
-                </p>
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div
+              className="fixed inset-0 bg-black/80 backdrop-blur-md"
+              onClick={() => setSelectedCert(null)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="relative bg-[#0b0f17] rounded-3xl max-w-3xl w-full p-6 z-10 border border-slate-700/70 shadow-2xl space-y-4"
+            >
+              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                    {selectedCert.category}
+                  </span>
+                  <h3 className="font-display font-bold text-white text-lg">
+                    {selectedCert.title}
+                  </h3>
+                  <p className="text-xs text-slate-400 font-mono">
+                    {selectedCert.issuer} {selectedCert.year ? `• ${selectedCert.year}` : ''}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                  aria-label="Close modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedCert(null)}
-                className="p-1 rounded-md text-charcoal-400 hover:text-charcoal-900"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
 
-            <div className="rounded-xl overflow-hidden border border-charcoal-200 aspect-4/3 bg-charcoal-50 max-h-[500px]">
-              <SafeImage
-                src={selectedCert.imagePath}
-                alt={selectedCert.title}
-                aspectRatioClass="aspect-4/3"
-                className="w-full h-full object-contain"
-                fallback={
-                  <div className="w-full h-full p-8 flex flex-col items-center justify-center text-center">
-                    <Award className="w-14 h-14 text-engineering-600 mb-3" />
-                    <h4 className="font-mono font-bold text-base text-charcoal-900">
-                      {selectedCert.title}
-                    </h4>
-                    <p className="text-xs text-charcoal-500 mt-2 max-w-sm">
-                      {selectedCert.description}
-                    </p>
-                    <p className="text-[11px] font-mono text-charcoal-400 mt-4 bg-charcoal-100 px-3 py-1 rounded">
-                      Place document asset in: {selectedCert.imagePath}
-                    </p>
-                  </div>
-                }
-              />
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] bg-[#07090e] max-h-[500px]">
+                <SafeImage
+                  src={selectedCert.imagePath}
+                  alt={selectedCert.title}
+                  aspectRatioClass="aspect-[4/3]"
+                  className="w-full h-full object-contain"
+                  fallback={
+                    <div className="w-full h-full p-8 flex flex-col items-center justify-center text-center">
+                      <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-3">
+                        <Award className="w-8 h-8 text-emerald-400" />
+                      </div>
+                      <h4 className="font-display font-bold text-lg text-white">
+                        {selectedCert.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-md">
+                        {selectedCert.description}
+                      </p>
+                      <p className="text-[11px] font-mono text-emerald-300 mt-4 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+                        Asset path: {selectedCert.imagePath}
+                      </p>
+                    </div>
+                  }
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

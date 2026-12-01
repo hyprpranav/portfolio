@@ -1,29 +1,40 @@
-/* Engineering UI Micro-animations */
+/* Forest x Technology Atmospheric Motion */
 
-@keyframes pulse-subtle {
+@keyframes breeze-sway {
   0%, 100% {
-    opacity: 1;
-    transform: scale(1);
+    transform: rotate(-1.5deg) translateY(0px);
   }
   50% {
-    opacity: 0.75;
-    transform: scale(1.04);
+    transform: rotate(1.5deg) translateY(-4px);
   }
 }
 
-@keyframes signal-scan {
-  0% {
-    transform: translateY(-100%);
+@keyframes leaf-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
   }
-  100% {
-    transform: translateY(100%);
+  50% {
+    transform: translateY(-7px) rotate(4deg);
   }
 }
 
-.animate-pulse-subtle {
-  animation: pulse-subtle 3s ease-in-out infinite;
+@keyframes sunbeam-breathe {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
 }
 
-.animate-signal-scan {
-  animation: signal-scan 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.animate-breeze-sway {
+  animation: breeze-sway 7s ease-in-out infinite;
+}
+
+.animate-leaf-float {
+  animation: leaf-float 5.5s ease-in-out infinite;
+}
+
+.animate-sunbeam-breathe {
+  animation: sunbeam-breathe 6s ease-in-out infinite;
 }
